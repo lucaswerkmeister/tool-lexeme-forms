@@ -1,6 +1,7 @@
 {
 	"@metadata": {
 		"authors": [
+			"Babellini",
 			"Hugo.arg",
 			"Mindaur",
 			"Nokeoo"
@@ -8,6 +9,7 @@
 	},
 	"create": "Kurti",
 	"csrf-warning": "Atsiprašome, mums nepavyko apdoroti šios užklausos (<abbr title=\"Cross-site request forgery\">CSRF</abbr> apsauga nepavyko). Prašome pabandyti pateikti formą dar kartą.",
+	"duplicates-warning": "{{PLURAL:$1|Ši esama leksema|Šios esamos leksemos}} turi tą pačią lemą bei kalbos kodą kaip ir ta, kurią bandote sukurti:",
 	"form-optional": "&#32;(neprivaloma)",
 	"advanced": "Išplėstinis",
 	"advanced-general": "Esate „išplėstiniame“ režime.",
