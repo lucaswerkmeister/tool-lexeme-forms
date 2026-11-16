@@ -6,7 +6,7 @@
 		]
 	},
 	"create": "Uleeën",
-	"csrf-warning": "Et deet eis Leed, mee mir konnten dës Ufro net verschaffen (<abbr title=\"Cross-site request forgery\">CSRF</abbr>-Schutz feelgeschloen). Probéiert wgl. de Formulaire nach eng Kéier ofzeschécken.",
+	"csrf-warning": "Et deet eis leed, mee mir konnten dës Ufro net verschaffen (<abbr title=\"Cross-site request forgery\">CSRF</abbr>-Schutz feelgeschloen). Probéiert wgl. de Formulaire nach eng Kéier ofzeschécken.",
 	"duplicates-warning": "{{PLURAL:$1|De follgende Lexeem|Déi follgend Lexeemer}} gëtt et schonn an {{PLURAL:$1:huet|hunn}} dee selwechte Lemma a Sproochcode wéi de Lexeem, deen Dir uleeë wëllt:",
 	"duplicates-create": "Trotzdeem en neie Lexeem uleeën.",
 	"advanced": "Erweidert",

@@ -14,7 +14,7 @@
 	"create": "Crea",
 	"csrf-warning": "No hem pogut processar aquesta sol·licitud (<abbr title=\"Cross-site request forgery\">CSRF</abbr> ha fallat). Intenteu tornar a enviar el formulari.",
 	"duplicates-warning": "{{PLURAL:$1|El següent lexema té|Els següents lexemes tenen}} el mateix lema i codi d'idioma que el que intenteu crear:",
-	"duplicates-instructions": "Si esteu segur que {{PLURAL:$1|és diferent|són diferents}}, marqueu la casella que hi ha a la part inferior del formulari.",
+	"duplicates-instructions": "Si esteu {{GENDER:$2|segur|segura}} que {{PLURAL:$1|és diferent|són diferents}}, marqueu la casella que hi ha a la part inferior del formulari.",
 	"duplicates-create": "Crea un lexema nou de totes maneres.",
 	"no-duplicate": "Això no és un duplicat d'un lexema ja existent.",
 	"form-optional": "&#32;(opcional)",
