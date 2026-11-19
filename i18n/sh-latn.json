@@ -1,6 +1,7 @@
 {
 	"@metadata": {
 		"authors": [
+			"Vipz",
 			"Vlad5250",
 			"Winston Sung"
 		]
@@ -20,5 +21,6 @@
 	"title-advanced": "$1 (napredno)",
 	"title-bulk": "$1 (skupno)",
 	"title-edit": "$1 (uredi)",
-	"ambiguous-template": "Predložak $1 više ne postoji; zamijenjen je sljedećim predlošcima:"
+	"ambiguous-template": "Predložak $1 više ne postoji; zamijenjen je sljedećim predlošcima:",
+	"logged-in": "Prijavljeni ste kao $1"
 }
