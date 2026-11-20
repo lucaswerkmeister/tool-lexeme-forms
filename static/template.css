@@ -10,6 +10,10 @@
     display: none;
 }
 
+.alert p:last-child {
+    margin-bottom: 0;
+}
+
 @media screen and (min-width: 1000px) {
     .two-column-sections .section {
         column-count: 2;

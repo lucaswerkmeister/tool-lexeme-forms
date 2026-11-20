@@ -24,6 +24,7 @@ from parse_tpsv import parse_lexemes, FirstFieldNotLexemeIdError, FirstFieldLexe
 from templates import templates, templates_without_redirects, Template, TemplateForm
 from toolforge_i18n import ToolforgeI18n, interface_language_code_from_request, lang_autonym, message, pop_html_lang, push_html_lang
 from wikibase_types import Lexeme, LexemeForm, LexemeLemmas, Statements, Term
+import wikidata_messages
 
 app = flask.Flask(__name__)
 app.json = SetJSONProvider(app)
@@ -66,6 +67,10 @@ else:
     print('No OAuth configuration found, assuming local development setup')
     if app.secret_key is None:
         app.secret_key = 'fake'
+
+@app.template_global()
+def hcaptcha_privacy_policy() -> Markup:
+    return wikidata_messages.hcaptcha_privacy_policy(flask.g.interface_language_code)
 
 class BoundTemplate(MatchedTemplate):
     lexeme_id: str
@@ -319,6 +324,9 @@ def process_template_advanced(template_name: str, advanced: bool = True) -> RRV:
 
     readonly = 'OAUTH' in app.config and not oauth.has_access_token()
 
+    hcaptcha_site_key = None
+    hcaptcha_forced = False
+
     if (flask.request.method == 'POST' and
             form_data.get('_advanced_mode', 'None') == str(advanced) and
             not readonly):
@@ -334,24 +342,44 @@ def process_template_advanced(template_name: str, advanced: bool = True) -> RRV:
         summary = build_summary(template, form_data)
 
         if 'OAUTH' in app.config:
-            lexeme_id, lexeme_uri = submit_lexeme(template, lexeme_data, summary)
-            target = add_hash_to_uri(lexeme_uri, form_data.get('target_hash'))
-            return flask.redirect(target, code=303)
+            submitted = submit_lexeme(
+                template,
+                lexeme_data,
+                summary,
+                hcaptcha_response=flask.request.form.get('h-captcha-response'),
+                hcaptcha_forced='hcaptcha_forced' in flask.request.form,
+            )
+            if submitted[2] is None:
+                lexeme_id, lexeme_uri, _ = submitted
+                target = add_hash_to_uri(lexeme_uri, form_data.get('target_hash'))
+                return flask.redirect(target, code=303)
+            else:
+                _, _, error_captcha = submitted
+                hcaptcha_site_key = error_captcha['key']
+                hcaptcha_forced = error_captcha.get('error') == 'forceshowcaptcha'
         else:
             print(summary)
             return flask.jsonify(lexeme_data)
-    else:
-        if not form_data:
-            form_data = flask.request.args
-        return flask.render_template(
-            'template.html',
-            template=add_form_data_to_template(form_data, template),
-            lemmas=build_lemmas(template, form_data),
-            lexeme_id=form_data.get('lexeme_id'),
-            advanced=advanced,
-            can_use_bulk_mode=can_use_bulk_mode(),
-            readonly=readonly,
-        )
+
+    user_name = None
+    userinfo = get_userinfo()
+    if userinfo is not None:
+        user_name = userinfo['name']
+
+    if not form_data:
+        form_data = flask.request.args
+    return flask.render_template(
+        'template.html',
+        template=add_form_data_to_template(form_data, template),
+        lemmas=build_lemmas(template, form_data),
+        lexeme_id=form_data.get('lexeme_id'),
+        advanced=advanced,
+        can_use_bulk_mode=can_use_bulk_mode(),
+        readonly=readonly,
+        hcaptcha_site_key=hcaptcha_site_key,
+        hcaptcha_forced=hcaptcha_forced,
+        user_name=user_name,
+    )
 
 @app.route('/template/<template_name>/bulk/', methods=['GET', 'POST'])
 def process_template_bulk(template_name: str) -> RRV:
@@ -433,7 +461,9 @@ def process_template_bulk(template_name: str) -> RRV:
             summary = build_summary(template, form_data)
 
             if 'OAUTH' in app.config:
-                lexeme_id, lexeme_uri = submit_lexeme(template, lexeme_data, summary, bot=True)
+                submitted = submit_lexeme(template, lexeme_data, summary, bot=True)
+                assert submitted[2] is None  # no captcha error, only autoconfirmed users can use batch mode
+                lexeme_id, lexeme_uri, _ = submitted
                 results.append({
                     'lexeme_data': lexeme_data,
                     'lexeme_id': lexeme_id,
@@ -524,6 +554,9 @@ def process_template_edit(template_name: str, lexeme_id: str) -> RRV:
 
     readonly = 'OAUTH' in app.config and not oauth.has_access_token()
 
+    hcaptcha_site_key = None
+    hcaptcha_forced = False
+
     if (flask.request.method == 'POST' and
             '_edit_mode' in flask.request.form and
             csrf_token_matches(flask.request.form) and
@@ -533,9 +566,21 @@ def process_template_edit(template_name: str, lexeme_id: str) -> RRV:
         summary = build_summary(template, form_data)
 
         if 'OAUTH' in app.config:
-            lexeme_id, lexeme_uri = submit_lexeme(template, lexeme_data, summary)
-            target = add_hash_to_uri(lexeme_uri, form_data.get('target_hash'))
-            return flask.redirect(target, code=303)
+            submitted = submit_lexeme(
+                template,
+                lexeme_data,
+                summary,
+                hcaptcha_response=flask.request.form.get('h-captcha-response'),
+                hcaptcha_forced='hcaptcha_forced' in flask.request.form,
+            )
+            if submitted[2] is None:
+                lexeme_id, lexeme_uri, _ = submitted
+                target = add_hash_to_uri(lexeme_uri, form_data.get('target_hash'))
+                return flask.redirect(target, code=303)
+            else:
+                _, _, error_captcha = submitted
+                hcaptcha_site_key = error_captcha['key']
+                hcaptcha_forced = error_captcha.get('error') == 'forceshowcaptcha'
         else:
             print(summary)
             return flask.jsonify(lexeme_data)
@@ -559,6 +604,11 @@ def process_template_edit(template_name: str, lexeme_id: str) -> RRV:
         template.get('unmatched_lexeme_forms', []) + template.get('ambiguous_lexeme_forms', [])
     )
 
+    user_name = None
+    userinfo = get_userinfo()
+    if userinfo is not None:
+        user_name = userinfo['name']
+
     return flask.render_template(
         'edit.html',
         template=template,
@@ -567,8 +617,11 @@ def process_template_edit(template_name: str, lexeme_id: str) -> RRV:
         template_language_code=template_language_code,
         representation_language_code=representation_language_code,
         advanced=True,  # for form2input
-        csrf_error=flask.request.method == 'POST',
+        csrf_error=flask.request.method == 'POST' and hcaptcha_site_key is None,
         readonly=readonly,
+        hcaptcha_site_key=hcaptcha_site_key,
+        hcaptcha_forced=hcaptcha_forced,
+        user_name=user_name,
     )
 
 def if_no_such_template_redirect(template_name: str) -> Optional[RRV]:
@@ -1101,7 +1154,20 @@ def build_summary(template: Template, form_data: werkzeug.datastructures.MultiDi
 
     return summary
 
-def submit_lexeme(template: Template, lexeme_data: Lexeme, summary: str, bot: bool = False) -> tuple[str, str]:
+def submit_lexeme(
+        template: Template,
+        lexeme_data: Lexeme,
+        summary: str,
+        bot: bool = False,
+        hcaptcha_response: str | None = None,
+        hcaptcha_forced: bool = False,
+) -> tuple[str, str, None] | tuple[None, None, dict[str, str]]:
+    """Actually submit the given lexeme data to the Wikidata API.
+
+    Returns the lexeme ID, URI, and error hCaptcha info;
+    either the former two or the last value are None.
+    Any errors other than hCaptcha captcha errors are raised as APIError.
+    """
     if 'test' in template:
         host = 'https://test.wikidata.org'
     else:
@@ -1114,18 +1180,37 @@ def submit_lexeme(template: Template, lexeme_data: Lexeme, summary: str, bot: bo
     selector = {'id': lexeme_data['id']} if 'id' in lexeme_data else {'new': 'lexeme'}
     if 'base_revision_id' in lexeme_data:
         selector['baserevid'] = lexeme_data['base_revision_id']
+    hcaptcha: dict[str, str | bool] = {}
+    if hcaptcha_response is not None:
+        hcaptcha['captchaid'] = ''
+        hcaptcha['captchaword'] = hcaptcha_response
+        if hcaptcha_forced:
+            hcaptcha['wgConfirmEditForceShowCaptcha'] = True
     response = session.post(
         action='wbeditentity',
         data=json.dumps(lexeme_data),
         summary=summary,
         token=token,
         bot=bot,
-        **selector
+        errorformat='plaintext',
+        **selector,
+        **hcaptcha,
     )
+    for error in response.get('errors', []):
+        if (captcha := error.get('data', {}).get('captcha')) is not None and \
+           captcha.get('type') == 'hcaptcha':
+            return None, None, captcha
+    if len(response.get('errors', [])) > 0:
+        error = response['errors'][0]
+        raise mwapi.errors.APIError.from_doc({
+            'code': error.get('code'),
+            'info': error.get('*'),
+            '*': response.get('*'),
+        })
     lexeme_id = response['entity']['id']
 
     lexeme_uri = host + '/entity/' + lexeme_id
-    return lexeme_id, lexeme_uri
+    return lexeme_id, lexeme_uri, None
 
 def add_hash_to_uri(uri: str, hash: Optional[str]) -> str:
     assert '#' not in uri

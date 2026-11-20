@@ -17,10 +17,12 @@
 <script defer src="{{ url_for('static', filename='alertPartialForms.js') }}"></script>
 <script defer src="{{ url_for('static', filename='preventDoubleSubmit.js') }}"></script>
 <script defer src="{{ url_for('static', filename='wikifunctions.js') }}"></script>
+{% if hcaptcha_site_key %}<script async defer src="https://hcaptcha.wikimedia.org/1/api.js?hl={{ g.interface_language_code | lang_mw_to_bcp47 }}"></script>{% endif %}
 <link rel="stylesheet" href="{{ url_for('static', filename='template.css') }}">
 {% endblock %}
 {% block main_tag_attributes %}{{ super() }} data-template='{{ template | tojson }}'{% endblock main_tag_attributes %}
 {% block main %}
+  {% set button_label = message( 'create' ) %}
   <h1 class="h2" {{ push_html_lang( template.language_code | lang_lex2int ) }}>{{ template.label }}</h1{{ pop_html_lang( template.language_code | lang_lex2int ) }}>
   {% if readonly %}
   <div class="alert alert-warning">
@@ -39,6 +41,13 @@
   {% if csrf_error %}
   <div class="alert alert-warning">
     {{ message( 'csrf-warning' ) }}
+  </div>
+  {% endif %}
+  {% if hcaptcha_site_key %}
+  <div class="alert alert-warning">
+    <p>{{ message( 'captcha-error', button_label=button_label, user_name=user_name ) }}</p>
+    <noscript><p>{{ message( 'requires-javascript' ) }}</p></noscript>
+    {{ hcaptcha_privacy_policy() }}
   </div>
   {% endif %}
   {{ wikifunctions(template) }}
@@ -83,7 +92,11 @@
     {% if duplicates %}
     {{ render_no_duplicate() | safe }}
     {% endif %}
-    <button id="submit" class="btn btn-{% if not advanced %}primary{% else %}danger{% endif %}"{% if readonly %} disabled title="{{ message( 'login-hint', url=url_for( 'login' ) ) | striptags }}" {% endif %}>{{ message( 'create' ) }}</button>
+    {% if hcaptcha_site_key %}
+    <div class="h-captcha" data-sitekey="{{ hcaptcha_site_key }}"></div>
+    {% if hcaptcha_forced %}<input name="hcaptcha_forced" type="hidden">{% endif %}
+    {% endif %}
+    <button id="submit" class="btn btn-{% if not advanced %}primary{% else %}danger{% endif %}"{% if readonly %} disabled title="{{ message( 'login-hint', url=url_for( 'login' ) ) | striptags }}" {% endif %}>{{ button_label }}</button>
     {% if not advanced %}
     <button formnovalidate formaction="{{ url_for('process_template_advanced', template_name=template['@template_name']) }}" class="btn btn-secondary">{{ message( 'advanced' ) }}</button>
     {% endif %}

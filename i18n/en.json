@@ -53,5 +53,6 @@
 	"logged-in": "{{GENDER:$2|Logged in}} as $1.",
 	"requires-javascript": "This feature requires JavaScript.",
 	"wikifunctions-generating": "generating forms…",
-	"wikifunctions-error": "an error occurred while generating forms"
+	"wikifunctions-error": "an error occurred while generating forms",
+	"captcha-error": "{{GENDER:$2|Your}} edit couldn’t be saved yet – please scroll down, complete the captcha, then click the <q>$1</q> button again."
 }

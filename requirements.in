@@ -1,10 +1,11 @@
 babel
+cachetools
 decorator
 flask >= 2.2.0
 gunicorn
 jinja2 >= 3.0.0
 MarkupSafe
-mwapi >= 0.6.0
+mwapi @ git+https://github.com/lucaswerkmeister/python-mwapi@warnings
 mwoauth2[Flask,mwapi]
 PyYAML
 toolforge >= 6.1

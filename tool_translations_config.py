@@ -28,6 +28,7 @@ _variables = {
     'login-hint': ['url'],
     'ambiguous-template': ['template_name', 'num_replacement_templates'],
     'logged-in': ['user_link', 'user_name'],
+    'captcha-error': ['button_label', 'user_name'],
 }
 
 

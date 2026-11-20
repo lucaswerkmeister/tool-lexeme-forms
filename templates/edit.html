@@ -29,11 +29,13 @@
 <script defer src="{{ url_for('static', filename='edit.js') }}"></script>
 <script defer src="{{ url_for('static', filename='preventDoubleSubmit.js') }}"></script>
 <script defer src="{{ url_for('static', filename='wikifunctions.js') }}"></script>
+{% if hcaptcha_site_key %}<script async defer src="https://hcaptcha.wikimedia.org/1/api.js?hl={{ g.interface_language_code | lang_mw_to_bcp47 }}"></script>{% endif %}
 <link rel="stylesheet" href="{{ url_for('static', filename='template.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='edit.css') }}">
 {% endblock %}
 {% block main_tag_attributes %}{{ super() }} data-template='{{ template | tojson }}'{% endblock main_tag_attributes %}
 {% block main %}
+  {% set button_label = message( 'edit-button' ) %}
   {{ wikifunctions(template) }}
   <h1 {{ push_html_lang( template.language_code | lang_lex2int ) }}>{{ template.label }}</h1{{ pop_html_lang( template.language_code | lang_lex2int ) }}>
   <h2>
@@ -58,6 +60,13 @@
   {% if csrf_error %}
   <div class="alert alert-warning">
     {{ message( 'csrf-warning' ) }}
+  </div>
+  {% endif %}
+  {% if hcaptcha_site_key %}
+  <div class="alert alert-warning">
+    <p>{{ message( 'captcha-error', button_label=button_label, user_name=user_name ) }}</p>
+    <noscript><p>{{ message( 'requires-javascript' ) }}</p></noscript>
+    {{ hcaptcha_privacy_policy() }}
   </div>
   {% endif %}
   {% if template.ambiguous_lexeme_forms %}
@@ -104,6 +113,10 @@
     {% if template.target_hash %}
     <input name="target_hash" type="hidden" value="{{ template.target_hash }}">
     {% endif %}
-    <button class="btn btn-primary"{% if readonly %} disabled title="{{ message( 'login-hint', url=url_for( 'login' ) ) | striptags }}" {% endif %}>{{ message( 'edit-button' ) }}</button>
+    {% if hcaptcha_site_key %}
+    <div class="h-captcha" data-sitekey="{{ hcaptcha_site_key }}"></div>
+    {% if hcaptcha_forced %}<input name="hcaptcha_forced" type="hidden">{% endif %}
+    {% endif %}
+    <button class="btn btn-primary"{% if readonly %} disabled title="{{ message( 'login-hint', url=url_for( 'login' ) ) | striptags }}" {% endif %}>{{ button_label }}</button>
   </form>
 {% endblock main %}

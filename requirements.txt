@@ -20,6 +20,8 @@ beautifulsoup4==4.15.0
     # via toolforge-i18n
 blinker==1.9.0
     # via flask
+cachetools==8.0.2
+    # via -r requirements.in
 certifi==2026.10.19
     # via requests
 charset-normalizer==3.5.2
@@ -62,7 +64,7 @@ multidict==7.1.0
     # via
     #   aiohttp
     #   yarl
-mwapi==0.6.1
+mwapi @ git+https://github.com/lucaswerkmeister/python-mwapi@warnings
     # via
     #   -r requirements.in
     #   mwoauth2
