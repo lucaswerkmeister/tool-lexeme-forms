@@ -7,13 +7,14 @@
 			"Ignatgg",
 			"Lucas Werkmeister",
 			"Renamerr",
+			"Repakr",
 			"Tohaomg"
 		]
 	},
 	"create": "Створити",
 	"csrf-warning": "Вибачте, не вийшло обробити цей запит (помилка системи захисту <abbr title=\"Cross-site request forgery\">CSRF</abbr>). Будь ласка, спробуйте відіслати форму ще раз.",
 	"duplicates-warning": "{{PLURAL:$1|Така існуюча лексема має|Такі існуючі лексеми мають}} таку ж лему та код мови, як та, яку ви намагаєтесь створити:",
-	"duplicates-instructions": "Якщо ви впевнені, що {{PLURAL:$1|це інше|вони різні}}, поставте прапорець унизу форми.",
+	"duplicates-instructions": "Якщо {{GENDER:$2|ви}} впевнені, що {{PLURAL:$1|це інше|вони різні}}, поставте прапорець унизу форми.",
 	"duplicates-create": "Все одно створити нову лексему.",
 	"no-duplicate": "Це не дублікат існуючої лексеми.",
 	"form-optional": "&#32;(необов’язково)",
@@ -53,5 +54,7 @@
 	"toolforge": "Вікімедіа Toolforge",
 	"login": "Увійти",
 	"settings-link": "Налаштування",
-	"settings-heading": "Налаштування"
+	"settings-heading": "Налаштування",
+	"logged-in": "{{GENDER:$2|Ви увійшли в систему}} як $1.",
+	"requires-javascript": "Ця функція вимагає JavaScript."
 }

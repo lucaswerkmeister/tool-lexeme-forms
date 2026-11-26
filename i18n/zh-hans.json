@@ -64,5 +64,6 @@
 	"logged-in": "已以$1身份{{GENDER:$2|登录}}。",
 	"requires-javascript": "该功能需要JavaScript。",
 	"wikifunctions-generating": "生成表格...",
-	"wikifunctions-error": "生成表单时发生错误"
+	"wikifunctions-error": "生成表单时发生错误",
+	"captcha-error": "{{GENDER:$2|您的}}编辑目前无法保存 – 请向下滚动，完整验证码，然后再次点击<q>$1</q>按钮。"
 }

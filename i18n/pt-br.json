@@ -5,6 +5,7 @@
 			"Duke of Wikipädia",
 			"Eduardoaddad",
 			"EnaldoSS",
+			"Felipe L. Ewald",
 			"Gustavo.moraes",
 			"Lucas Werkmeister",
 			"Stephanyb76"
@@ -13,7 +14,7 @@
 	"create": "Criar",
 	"csrf-warning": "Desculpe, não foi possível processar essa requisição (proteção contra <abbr title=\"Cross-site request forgery\">CSRF</abbr> falhou). Por favor, tente enviar o formulário novamente.",
 	"duplicates-warning": "{{PLURAL:$1|O seguinte lexema tem|Os seguintes lexemas têm}} o mesmo lema e código de língua que o lexema que você está tentando criar:",
-	"duplicates-instructions": "Se tem a certeza de que {{PLURAL:$1|é diferente|são diferentes}}, selecione a caixa ao fundo do formulário.",
+	"duplicates-instructions": "Se {{GENDER:$2|você}} tem certeza de que {{PLURAL:$1|é diferente|são diferentes}}, selecione a caixa ao fundo do formulário.",
 	"duplicates-create": "Crie um novo lexeme de qualquer maneira.",
 	"no-duplicate": "Isto não é uma duplicata de um lexema existente.",
 	"form-optional": "&#32;(opcional)",
@@ -59,5 +60,6 @@
 	"logged-in": "{{GENDER:$2|Autenticou-se}} como $1.",
 	"requires-javascript": "Este recurso requer JavaScript.",
 	"wikifunctions-generating": "gerando formulários...",
-	"wikifunctions-error": "ocorreu um erro ao gerar formulários"
+	"wikifunctions-error": "ocorreu um erro ao gerar formulários",
+	"captcha-error": "{{GENDER:$2|Sua}} edição ainda não pôde ser salva – por favor, role a página para baixo, preencha o captcha e, em seguida, clique no botão <q>$1</q> novamente."
 }

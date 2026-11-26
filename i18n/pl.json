@@ -54,5 +54,6 @@
 	"logged-in": "{{GENDER:$2|Zalogowany|Zalogowana|Zalogowano}} jako $1.",
 	"requires-javascript": "Ta funkcja wymaga JavaScriptu.",
 	"wikifunctions-generating": "generowanie form…",
-	"wikifunctions-error": "wystąpił błąd podczas generowania form"
+	"wikifunctions-error": "wystąpił błąd podczas generowania form",
+	"captcha-error": "{{GENDER:$2|Twoja}} edycja nie została jeszcze zapisana – przewiń stronę w dół, rozwiąż test CAPTCHA, a następnie ponownie kliknij przycisk <q>$1</q>."
 }
