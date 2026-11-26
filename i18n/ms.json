@@ -55,5 +55,6 @@
 	"logged-in": "{{GENDER:$2|Log masuk}} sebagai $1.",
 	"requires-javascript": "Ciri ini memerlukan JavaScript.",
 	"wikifunctions-generating": "menjana bentuk…",
-	"wikifunctions-error": "ralat berlaku semasa menjana bentuk"
+	"wikifunctions-error": "ralat berlaku semasa menjana bentuk",
+	"captcha-error": "Suntingan {{GENDER:$2|anda}} belum dapat disimpan – sila tatal ke bawah, lengkapkan captcha, kemudian klik butang <q>$1</q> sekali lagi."
 }

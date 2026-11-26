@@ -56,5 +56,6 @@
 	"logged-in": "{{GENDER:$2|Prijavljen|Prijavljena|Prijavljen_a}} kot $1.",
 	"requires-javascript": "Ta možnost zahteva JavaScript.",
 	"wikifunctions-generating": "ustvarjanje obrazcev ...",
-	"wikifunctions-error": "pri ustvarjanju obrazcev je prišlo do napake"
+	"wikifunctions-error": "pri ustvarjanju obrazcev je prišlo do napake",
+	"captcha-error": "{{GENDER:$2|Vašega}} urejanja še ni bilo mogoče shraniti – pomaknite se navzdol, izpolnite captcha in nato ponovno kliknite gumb <q>$1</q>."
 }
