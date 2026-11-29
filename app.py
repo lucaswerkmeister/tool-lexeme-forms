@@ -355,7 +355,7 @@ def process_template_advanced(template_name: str, advanced: bool = True) -> RRV:
                 return flask.redirect(target, code=303)
             else:
                 _, _, error_captcha = submitted
-                hcaptcha_site_key = error_captcha['key']
+                hcaptcha_site_key = app.config.get('HCAPTCHA_SITE_KEY', error_captcha['key'])
                 hcaptcha_forced = error_captcha.get('error') == 'forceshowcaptcha'
         else:
             print(summary)
@@ -579,7 +579,7 @@ def process_template_edit(template_name: str, lexeme_id: str) -> RRV:
                 return flask.redirect(target, code=303)
             else:
                 _, _, error_captcha = submitted
-                hcaptcha_site_key = error_captcha['key']
+                hcaptcha_site_key = app.config.get('HCAPTCHA_SITE_KEY', error_captcha['key'])
                 hcaptcha_forced = error_captcha.get('error') == 'forceshowcaptcha'
         else:
             print(summary)
