@@ -56,5 +56,6 @@
 	"logged-in": "$1님으로 {{GENDER:$2|로그인했습니다}}.",
 	"requires-javascript": "이 기능은 자바스크립트가 필요합니다.",
 	"wikifunctions-generating": "형태 생성 중…",
-	"wikifunctions-error": "형태 생성 중 오류가 발생했습니다"
+	"wikifunctions-error": "형태 생성 중 오류가 발생했습니다",
+	"captcha-error": "{{GENDER:$2|당신의}} 편집 사항을 아직 저장할 수 없습니다 - 아래로 스크롤하여 캡차를 완료한 다음 <q>$1</q> 버튼을 다시 클릭하세요."
 }
