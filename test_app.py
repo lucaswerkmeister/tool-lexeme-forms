@@ -1098,6 +1098,44 @@ def test_update_lexeme_edit_lemma_best_form():
         'base_revision_id': 123,
     }
 
+def test_update_lexeme_multiple_lemma_forms():
+    lexeme_data = {
+        'lemmas': {
+            'nl': {'language': 'nl', 'value': 'man'},
+        },
+        'forms': [
+        ],
+        'base_revision_id': 123,
+    }
+    template = copy.deepcopy(templates_without_redirects['dutch-noun-masculine'])
+    template['lexeme_revision'] = 123
+    form_data = werkzeug.datastructures.ImmutableMultiDict([('form_representation', 'man/mans')])
+    updated_lexeme_data = lexeme_forms.update_lexeme(lexeme_data, template, form_data, 'nl')
+    assert updated_lexeme_data == {
+        'lemmas': {
+            'nl': {'language': 'nl', 'value': 'man'},
+        },
+        'forms': [
+            {
+                'add': '',
+                'representations': {
+                    'nl': {'language': 'nl', 'value': 'man'},
+                },
+                'grammaticalFeatures': ['Q110786', 'Q499327'],
+                'claims': {},
+            },
+            {
+                'add': '',
+                'representations': {
+                    'nl': {'language': 'nl', 'value': 'mans'},
+                },
+                'grammaticalFeatures': ['Q110786', 'Q499327'],
+                'claims': {},
+            },
+        ],
+        'base_revision_id': 123,
+    }
+
 def test_update_lexeme_different_language():
     lexeme_data = {
         'lemmas': {

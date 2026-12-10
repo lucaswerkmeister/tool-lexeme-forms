@@ -1097,6 +1097,8 @@ def update_lemma(
     a notable special case is that one of the lexeme forms matches the existing lemma,
     in which case we don’t want to edit the lemma
     even if that form isn’t the first lemma form.
+    If there are multiple lexeme forms that best match the lemma (equally),
+    we pick the first one.
 
     Having identified the best lemma form,
     we update the lemma in the language code being edited to match it.
@@ -1113,7 +1115,7 @@ def update_lemma(
 
     best_lemma_form = None
     best_lemma_form_equal_representations = -1
-    for lemma_form in lemma_forms:
+    for lemma_form in reversed(lemma_forms):
         if lemma_form_id := lemma_form.get('id'):
             lemma_form = find_form(lexeme_data, lemma_form_id)  # find edited version
             assert lemma_form is not None
@@ -1126,6 +1128,7 @@ def update_lemma(
                 equal_representations += 1
         if equal_representations > best_lemma_form_equal_representations:
             best_lemma_form = lemma_form
+            best_lemma_form_equal_representations = equal_representations
 
     if best_lemma_form:
         if representation_language_code in best_lemma_form['representations']:
