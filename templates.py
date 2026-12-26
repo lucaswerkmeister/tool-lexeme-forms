@@ -6574,6 +6574,51 @@ _internal_templates: Dict[str, str | list[str] | _InternalTemplate] = {
         ],
     },
 
+    'french-noun-proper-feminine': {
+        '@attribution': {'users': ['Ornithorynque liminaire'], 'title': 'Wikidata:Wikidata Lexeme Forms/French'},
+        'label': 'nom propre féminin en français',
+        'language': language_French,
+        'lexical_category_item_id': proper_noun,
+        'forms': [
+            {
+                'label': 'singulier',
+                'example': 'Je connais (la)(l\') [Corrèze].',
+                'grammatical_features_item_ids': [singular],
+            },
+        ],
+        'statements': statements(grammatical_gender, feminine),
+    },
+
+    'french-noun-proper-masculine': {
+        '@attribution': {'users': ['Ornithorynque liminaire'], 'title': 'Wikidata:Wikidata Lexeme Forms/French'},
+        'label': 'nom propre masculin en français',
+        'language': language_French,
+        'lexical_category_item_id': proper_noun,
+        'forms': [
+            {
+                'label': 'singulier',
+                'example': 'Je connais (le)(l\') [Valais].',
+                'grammatical_features_item_ids': [singular],
+            },
+        ],
+        'statements': statements(grammatical_gender, masculine),
+    },
+
+    'french-noun-proper-unstable': {
+        '@attribution': {'users': ['Ornithorynque liminaire'], 'title': 'Wikidata:Wikidata Lexeme Forms/French'},
+        'label': 'nom propre de genre instable en français',
+        'language': language_French,
+        'lexical_category_item_id': proper_noun,
+        'forms': [
+            {
+                'label': 'singulier',
+                'example': 'Je connais [Paris].',
+                'grammatical_features_item_ids': [singular],
+            },
+        ],
+        'statements': statements(grammatical_gender, unstable_gender),
+    },
+
     'hebrew-noun-masculine': {
         '@attribution': {'users': ['Uziel302', 'Uzielbot'], 'title': 'Wikidata:Wikidata Lexeme Forms/Hebrew'},
         'label': 'שם עצם זכר',
