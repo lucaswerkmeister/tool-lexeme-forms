@@ -24,7 +24,15 @@
 	"ambiguous-template": "Šablonas $1 nebeegzistuoja; jis buvo pakeistas šiais šablonais:",
 	"settings-label-interface-language-code": "Naudotojo sąsajos kalba",
 	"settings-save": "Išsaugoti",
+	"documentation": "Dokumentacija",
+	"toolforge": "Wikimedia Toolforge",
 	"source-code": "Pirminis programos tekstas",
 	"login": "Prisijungti",
-	"settings-link": "Nustatymai"
+	"settings-link": "Nustatymai",
+	"settings-heading": "Nustatymai",
+	"logged-in": "{{GENDER:$2|Prisijungta}} kaip $1.",
+	"requires-javascript": "Šiai funkcijai reikia JavaScript.",
+	"wikifunctions-generating": "kuriamos formos...",
+	"wikifunctions-error": "kuriant formas įvyko klaida",
+	"captcha-error": "{{GENDER:$2| Jūsų}} redagavimo dar nepavyko išsaugoti – slinkite žemyn, atlikite „captcha“ ir dar kartą spustelėkite mygtuką <q>$1</q>."
 }
